@@ -24,4 +24,13 @@ else
   echo "pre-push: no scripts/test.sh found — skipping test gate." >&2
 fi
 
+# DEPS.md freshness (DEC-013). Warn, don't block: a stale inventory is a doc
+# problem, not a broken build, and blocking 99 repos' pushes on it would teach
+# people --no-verify. /end-session regenerates it; this catches pushes that
+# skipped that. DEPS_STRICT=1 turns the warning into a failure.
+if [ -f scripts/deps.sh ] && ! sh scripts/deps.sh --check >/dev/null 2>&1; then
+  echo "pre-push: DEPS.md is stale or missing — run scripts/deps.sh and commit it." >&2
+  [ "${DEPS_STRICT:-0}" = "1" ] && exit 1
+fi
+
 exit 0
