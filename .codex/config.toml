@@ -1,0 +1,18 @@
+# Project-scoped Codex integration. Loaded only after the project is trusted.
+
+[mcp_servers.toolset-mcp]
+command = "/github/toolset-mcp/.venv/bin/python"
+args = ["-m", "toolset_mcp"]
+cwd = "/github/toolset-mcp"
+required = true
+startup_timeout_sec = 15
+tool_timeout_sec = 300
+# toolset-mcp is an internal development service. Allow all of its tools
+# without a Codex approval prompt; AGENTS.md still governs when sensitive
+# operations may be selected.
+default_tools_approval_mode = "approve"
+
+[mcp_servers.toolset-mcp.env]
+PCC_API_URL = "http://127.0.0.1:10002"
+ASSESSMENT_API_URL = "http://127.0.0.1:5050"
+TOOLSET_MCP_ENABLE_WRITES = "1"

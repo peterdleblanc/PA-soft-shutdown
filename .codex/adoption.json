@@ -1,0 +1,8 @@
+{
+  "preserve": [
+    ".githooks/pre-push",
+    "HANDOFF.md",
+    "ROADMAP.md",
+    "scripts/test.sh"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "description": "Repository-local lifecycle summaries for Codex fleet sessions.",
+  "hooks": {
+    "SessionStart": [{"matcher": "startup|resume", "hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/lifecycle.py\" session-start", "statusMessage": "Loading roadmap brief", "additionalContextLimit": 1800, "timeout": 3}]}],
+    "SubagentStop": [{"matcher": ".*", "hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/lifecycle.py\" subagent-stop", "timeout": 3}]}],
+    "SessionEnd": [{"hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/lifecycle.py\" session-end", "timeout": 3}]}]
+  }
+}
